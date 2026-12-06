@@ -6,7 +6,7 @@
 	row-gap: 24px;
 	max-width: var(--container-width, auto);
 	margin: 0 auto;
-	padding: 72px 0 144px;
+	padding: 90px 0 144px;
 }
 
 .titleDescription {
@@ -14,7 +14,23 @@
 }
 
 .image {
-	width: 100%;
+	width: auto;
 	height: auto;
 	margin-top: 26px;
+}
+
+.articleText {
+	display: flex;
+	flex-direction: column;
+	row-gap: 18px;
+}
+
+.paragraph {
+	display: block;
+	color: var(--font-color, #000);
+	font-weight: 400;
+	font-style: normal;
+	font-size: var(--font-size, 18px);
+	font-family: var(--font-family, 'Open Sans'), sans-serif;
+	line-height: 140%;
 }

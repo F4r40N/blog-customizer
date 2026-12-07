@@ -8,11 +8,11 @@ import {
   fontFamilyOptions,
   fontSizeOptions,
 } from 'src/constants/articleProps';
+import { useOutsideClickClose } from 'src/hooks/useOutsideClickClose';
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Select } from 'src/ui/select';
-import { useOutsideClickClose } from 'src/ui/select/hooks/useOutsideClickClose';
 import { Separator } from 'src/ui/separator';
 import { Text } from 'src/ui/text';
 
@@ -28,18 +28,18 @@ type ArticleParamsFormProps = {
 export const ArticleParamsForm = ({
   onApply,
 }: ArticleParamsFormProps): React.JSX.Element => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const [formState, setFormState] = useState<ArticleStateType>(defaultArticleState);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useOutsideClickClose({
-    isOpen,
+    isOpen: isFormOpen,
     rootRef,
-    onChange: setIsOpen,
+    onChange: setIsFormOpen,
   });
 
   const handleToggle = (): void => {
-    setIsOpen((prevIsOpen) => !prevIsOpen);
+    setIsFormOpen((prevIsFormOpen) => !prevIsFormOpen);
   };
 
   const handleOptionChange =
@@ -64,10 +64,10 @@ export const ArticleParamsForm = ({
 
   return (
     <div ref={rootRef}>
-      <ArrowButton isOpen={isOpen} onClick={handleToggle} />
+      <ArrowButton isOpen={isFormOpen} onClick={handleToggle} />
       <aside
         className={clsx(styles.container, {
-          [styles.container_open]: isOpen,
+          [styles.container_open]: isFormOpen,
         })}
       >
         <form className={styles.form} onSubmit={handleSubmit} onReset={handleReset}>

@@ -30,3 +30,7 @@ test-results
 *storybook.log
 
 **/*.scss.d.ts
+
+# Служебные правила ассистента — не коммитить / не пушить
+AGENTS.md
+Agents.md
